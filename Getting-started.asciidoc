@@ -27,4 +27,4 @@ g++ test.cpp -w -lSDL2 -o test
 
 
 ### Useful links
-[Extensive SDL2 Tutorial - lazyfoo](http://lazyfoo.net/tutorials/SDL/index.php)
+[Extensive SDL2 Tutorial  lazyfoo](http://lazyfoo.net/tutorials/SDL/index.php)
