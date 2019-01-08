@@ -27,7 +27,8 @@ g++ test.cpp -w -lSDL2 -o test
 - type `ssh root@raspberrypi3.local`
 - to shutdown type `sudo shutdown -h now` [-r to restart]
 
-####Copying files via scp
+
+#### Copying files via scp
 `scp username@remote_ip:src  dest`
 
 - eg `$ scp root@raspberrypi3.local:~/losci/test/SDL2_hello.cpp /home/cy/Documents/uni/PCSE/code`
