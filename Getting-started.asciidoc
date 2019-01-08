@@ -1,3 +1,25 @@
+### Getting SDL2 on Ubuntu
+- easy way `sudo apt-get install libsdl2-2.0`
+- manually
+```
+hg clone https://hg.libsdl.org/SDL SDL #get source code
+cd SDL
+mkdir build
+cd build
+../configure
+make
+sudo make install
+#in my case one dependency was missing sudo apt-get install libxext-dev
+
+```
+
+
+
+
+
+
+
 ### Connecting to the PI via the terminal
 - set your ipv4 network to local link only
 - type `ssh root@raspberrypi3.local`
+- to shutdown type `sudo shutdown -h now` [-r to restart]
