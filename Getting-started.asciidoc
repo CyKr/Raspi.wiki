@@ -12,7 +12,7 @@ sudo make install
 #in my case one dependency was missing sudo apt-get install libxext-dev
 ```
 
-#### compile an SDL2 programm
+### compile an SDL2 programm
 
 ```
 #CFlag -w ignores all warnings
