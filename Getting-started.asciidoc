@@ -26,6 +26,10 @@ g++ test.cpp -w -lSDL2 -o test
 - type `ssh root@raspberrypi3.local`
 - to shutdown type `sudo shutdown -h now` [-r to restart]
 
-
+### Linux commands
+- `mv [Options(-i(prompt),-v,-u)] source dest`
+- copy directories `cp -r source dest' [Achtung: move out of source first]
+- copy file/s `cp -r source/. dest # moves all files in source to dest`
+- `rm rmdir mkdir`
 ### Useful links
 http://lazyfoo.net/tutorials/SDL/index.php[lazyfoo SDL2 Tutorial]
