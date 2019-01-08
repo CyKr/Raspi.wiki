@@ -15,6 +15,7 @@ sudo make install
 ### Compiling an SDL2 programm
 - Linker didn't find the SDL2 library, that's why I had to define `LD_LIBRARY_PATH` via 
 `export LD_LIBRARY_PATH="/usr/local/lib"`
+- for makefile http://lazyfoo.net/tutorials/SDL/01_hello_SDL/linux/cli/index.php[check] 
 ```
 #CFlag -w ignores all warnings
 g++ test.cpp -w -lSDL2 -o test
