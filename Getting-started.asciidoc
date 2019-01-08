@@ -1,5 +1,5 @@
 ### Getting SDL2 on Ubuntu
-- easy way `sudo apt-get install libsdl2-2.0`
+- easy way `sudo apt-get install libsdl2-dev`
 - manually
 ```
 hg clone https://hg.libsdl.org/SDL SDL #get source code
@@ -26,6 +26,10 @@ g++ test.cpp -w -lSDL2 -o test
 - set your ipv4 network to local link only
 - type `ssh root@raspberrypi3.local`
 - to shutdown type `sudo shutdown -h now` [-r to restart]
+
+####Copying files via scp
+`scp username@remote_ip:src  dest`
+- eg `$ scp root@raspberrypi3.local:~/losci/test/SDL2_hello.cpp /home/cy/Documents/uni/PCSE/code`
 
 ### Linux commands
 - `mv [Options(-i(prompt),-v,-u)] source dest`
