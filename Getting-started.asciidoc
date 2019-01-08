@@ -11,7 +11,7 @@ make
 sudo make install
 #in my case one dependency was missing sudo apt-get install libxext-dev
 ```
-
+### compile an SDL2 programm
 ```
 #CFlag -w ignores all warnings
 g++ test.cpp -w -lSDL2 -o test
