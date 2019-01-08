@@ -10,7 +10,7 @@ cd build
 make
 sudo make install
 #in my case one dependency was missing sudo apt-get install libxext-dev
-
+```
 
 ```
 #CFlag -w ignores all warnings
