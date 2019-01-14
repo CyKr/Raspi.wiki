@@ -36,7 +36,7 @@ g++ test.cpp -w -lSDL2 -o test
 ### Linux commands
 - `mv [Options(-i(prompt),-v,-u)] source dest`
 - copy directories `cp -r source dest` [Achtung: move out of source first]
-- copy file/s `cp -r source/. dest # moves all files in source to dest`
+- copy file/s `cp source/. dest # moves all files in source to dest`
 - `rm rmdir mkdir`
 
 ### Useful links
