@@ -22,6 +22,11 @@ g++ test.cpp -w -lSDL2 -o test
 ./test
 ```
 
+```
+#alternatively
+g++ test.cpp -o test `sdl2-config --cflag --libs`
+```
+
 ### Connecting to the PI via the terminal
 - set your ipv4 network to local link only
 - type `ssh root@raspberrypi3.local`
