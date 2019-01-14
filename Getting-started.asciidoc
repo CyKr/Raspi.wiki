@@ -14,7 +14,7 @@ sudo make install
 
 ### Compiling an SDL2 programm
 - Linker didn't find the SDL2 library, that's why I had to define `LD_LIBRARY_PATH` via 
-`export LD_LIBRARY_PATH="/usr/local/lib"` or simply edit `/etc/ldso.conf` and run `ldconfig`
+`export LD_LIBRARY_PATH="/usr/local/lib"` or simply edit `/etc/ld.so.conf` and run `ldconfig`
 - http://lazyfoo.net/tutorials/SDL/01_hello_SDL/linux/cli/index.php[makefile] 
 ```
 #CFlag -w ignores all warnings
