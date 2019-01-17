@@ -11,6 +11,7 @@ make
 sudo make install
 #in my case one dependency was missing sudo apt-get install libxext-dev
 ```
+- useful external libraries libsdl2-image-dev  //mixer-dev//ttf-dev
 
 ### Compiling an SDL2 programm
 - Linker didn't find the SDL2 library, that's why I had to define `LD_LIBRARY_PATH` via 
@@ -18,7 +19,7 @@ sudo make install
 - http://lazyfoo.net/tutorials/SDL/01_hello_SDL/linux/cli/index.php[makefile] 
 ```
 #CFlag -w ignores all warnings
-g++ test.cpp -w -lSDL2 -o test #other sdl2 libs are sdl2_ttf sdl2_mixer sdl2_image
+g++ test.cpp -w -lSDL2 -o test #other sdl2 libs are SDL2_ttf SDL2_mixer SDL2_image
 ./test
 ```
 
@@ -46,3 +47,4 @@ g++ test.cpp -o test `sdl2-config --cflag --libs`
 
 ### Useful links
 http://lazyfoo.net/tutorials/SDL/index.php[lazyfoo SDL2 Tutorial]
+https://github.com/bertrandmartel/plot-sdl[SDL2 graph library written in c]
