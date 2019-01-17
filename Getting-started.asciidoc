@@ -46,5 +46,5 @@ g++ test.cpp -o test `sdl2-config --cflag --libs`
 - `rm rmdir mkdir`
 
 ### Useful links
-http://lazyfoo.net/tutorials/SDL/index.php[lazyfoo SDL2 Tutorial]
-https://github.com/bertrandmartel/plot-sdl[SDL2 graph library written in c]
+- http://lazyfoo.net/tutorials/SDL/index.php[lazyfoo SDL2 Tutorial]
+- https://github.com/bertrandmartel/plot-sdl[SDL2 graph library written in c]
