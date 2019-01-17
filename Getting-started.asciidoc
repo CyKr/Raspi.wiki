@@ -18,7 +18,7 @@ sudo make install
 - http://lazyfoo.net/tutorials/SDL/01_hello_SDL/linux/cli/index.php[makefile] 
 ```
 #CFlag -w ignores all warnings
-g++ test.cpp -w -lSDL2 -o test
+g++ test.cpp -w -lSDL2 -o test #other sdl2 libs are sdl2_ttf sdl2_mixer sdl2_image
 ./test
 ```
 
