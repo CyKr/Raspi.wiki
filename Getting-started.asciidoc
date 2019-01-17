@@ -11,15 +11,15 @@ make
 sudo make install
 #in my case one dependency was missing sudo apt-get install libxext-dev
 ```
-- useful external libraries libsdl2-image-dev  //mixer-dev//ttf-dev
+- useful external libraries https://www.libsdl.org/projects/SDL_image/#source[libsdl2-image-dev]  //mixer-dev//ttf-dev
 
 ### Compiling an SDL2 programm
 - Linker didn't find the SDL2 library, that's why I had to define `LD_LIBRARY_PATH` via 
 `export LD_LIBRARY_PATH="/usr/local/lib"` or simply edit `/etc/ld.so.conf` and run `ldconfig`
 - http://lazyfoo.net/tutorials/SDL/01_hello_SDL/linux/cli/index.php[makefile] 
 ```
-#CFlag -w ignores all warnings
-g++ test.cpp -w -lSDL2 -o test #other sdl2 libs are SDL2_ttf SDL2_mixer SDL2_image
+#CFlag -w ignores all warnings | external libs SDL2_ttf SDL2_mixer SDL2_image
+g++ test.cpp -w -lSDL2 -o test
 ./test
 ```
 
