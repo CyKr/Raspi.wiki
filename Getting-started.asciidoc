@@ -10,6 +10,7 @@ cd build
 make
 sudo make install
 #in my case one dependency was missing sudo apt-get install libxext-dev
+#to find dependencies use `apt-cache depends package`
 ```
 - useful external libraries https://www.libsdl.org/projects/SDL_image/#source[libsdl2-image-dev]  //mixer-dev//ttf-dev
 
