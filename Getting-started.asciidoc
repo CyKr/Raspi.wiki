@@ -1,3 +1,4 @@
+`export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig`
 ### Getting SDL2 on Ubuntu
 - easy way `sudo apt-get install libsdl2-dev`
 - manually
