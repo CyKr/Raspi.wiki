@@ -48,8 +48,10 @@ g++ test.cpp -o test `sdl2-config --cflag --libs`
 - copy file/s `cp source/. dest # moves all files in source to dest`
 - `rm rmdir mkdir`
 - `tar xvfj filename.tar.bz2` #xvfz für tar.gz
-- 'df -h' filesystem
+- 'df -h' partitions + diskusage `du -hs srcdir` for diskusage of dir human readable/summarize
 - https://raspberrypi.stackexchange.com/questions/499/how-can-i-resize-my-root-partition[resize root sd card]
+- `sudo umount /dev/mmcblk0p2 && sudo umount /dev/mmcblk0p1` #sudo mount /dev/mmcblk0p1 /media/cy/raspi
+
 
 ### Useful links
 - http://lazyfoo.net/tutorials/SDL/index.php[lazyfoo SDL2 Tutorial]
