@@ -51,7 +51,7 @@ g++ test.cpp -o test `sdl2-config --cflag --libs`
 - 'df -h' partitions + diskusage `du -hs srcdir` for diskusage of dir human readable/summarize
 - https://raspberrypi.stackexchange.com/questions/499/how-can-i-resize-my-root-partition[resize root sd card]
 - `sudo umount /dev/mmcblk0p2 && sudo umount /dev/mmcblk0p1` #sudo mount /dev/mmcblk0p1 /media/cy/raspi
-
+- `sudo dd if=/dev/mmcblk0 of=~/raspisave/image_ttf.iso status=progress` to backup sd card. swap if and of to write to sd card
 
 ### Useful links
 - http://lazyfoo.net/tutorials/SDL/index.php[lazyfoo SDL2 Tutorial]
