@@ -8,8 +8,9 @@
 1. edit or create files in your working dir
 2. add them to your index via
 ```git add <filename>` or `git add *```
+
 3. to commit the edits(adding them to your head) use
-  `git commit -m "Commit message"
+  `git commit -m "Commit message"`
 
 ### pushing your head to a remote repo
 - `git push origin master` #replace master for the branch you want to push
