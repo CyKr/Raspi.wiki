@@ -29,7 +29,7 @@
 - to push the branch to your remote repo use\
  `git push origin <branchname>`
 
-###update and merge
+### update and merge
 - update and merge your local repo with the newest commits made to the remote repo\
  `git pull`
 - to merge another branch to your active branch use\
