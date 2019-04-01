@@ -1,0 +1,25 @@
+### Connecting to the PI via the terminal
+- set your ipv4 network to local link only
+- type `ssh root@raspberrypi3.local`
+- to shutdown type `sudo shutdown -h now` [-r to restart]
+
+
+#### Copying files via scp
+- `scp src dest` and `scp -r srcdir dest` for folders
+
+- eg `$ scp root@raspberrypi3.local:~/losci/test/SDL2_hello.cpp /home/cy/Documents/uni/PCSE/code`
+- rsync is an alternative
+
+### Linux commands
+- `wget URL -P destdir`
+- `mv [Options(-i(prompt),-v,-u)] source dest`
+- copy directories `cp -r source dest` [Achtung: move out of source first]
+- copy file/s `cp source/. dest # moves all files in source to dest`
+- `rm rmdir mkdir` if dir not empty use `rm -rf #don't prompt regardless of file permissions`
+- `tar xvfj filename.tar.bz2` #xvfz für tar.gz x-extract v-verbose f-file z-gzip(gz)
+- 'df -h' partitions + diskusage `du -hs srcdir` for diskusage of dir human readable/summarize
+- https://raspberrypi.stackexchange.com/questions/499/how-can-i-resize-my-root-partition[resize root sd card]
+- `sudo umount /dev/mmcblk0p2 && sudo umount /dev/mmcblk0p1` and `sudo mount /dev/mmcblk0p1 /media/cy/raspi`
+- `sudo dd if=/dev/mmcblk0 of=~/raspisave/image_ttf.iso status=progress` to backup sd card. swap if and of to write to sd card
+- autostart services `update-rc.d servicename defaults` and `update-rc.d -f servicename remove`
+- start/stop services `sudo service servicename start/stop` or `/etc/init.d/serivcename start/stop`
