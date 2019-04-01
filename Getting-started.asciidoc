@@ -16,6 +16,16 @@ sudo make install
 ```
 - useful external libraries https://www.libsdl.org/projects/SDL_image/#source[libsdl2-image-dev]  //mixer-dev//ttf-dev
 
+### Getting SDL2 on Raspi
+```
+wget https://www.libsdl.org/release/SDL2-2.0.9.tar.gz
+tar xvfz SDL2-2.0.9.tar.gz
+cd SDL2-2.0.9
+./configure --enable-video-opengles2 --disable-video-mir --disable-video-wayland --disable-video-x11 --disable-video-opengl --host=arm-raspberry-linux-gnueabihf
+make -j4 #4threads
+make install
+```
+
 ### Compiling an SDL2 programm
 - Linker didn't find the SDL2 library, that's why I had to define `LD_LIBRARY_PATH` via 
 `export LD_LIBRARY_PATH="/usr/local/lib"` or simply edit `/etc/ld.so.conf` and run `ldconfig`
@@ -47,7 +57,7 @@ g++ test.cpp -o test `sdl2-config --cflag --libs`
 - copy directories `cp -r source dest` [Achtung: move out of source first]
 - copy file/s `cp source/. dest # moves all files in source to dest`
 - `rm rmdir mkdir` if dir not empty use `rm -rf #don't prompt regardless of file permissions`
-- `tar xvfj filename.tar.bz2` #xvfz für tar.gz
+- `tar xvfj filename.tar.bz2` #xvfz für tar.gz x-extract v-verbose f-file z-gzip(gz)
 - 'df -h' partitions + diskusage `du -hs srcdir` for diskusage of dir human readable/summarize
 - https://raspberrypi.stackexchange.com/questions/499/how-can-i-resize-my-root-partition[resize root sd card]
 - `sudo umount /dev/mmcblk0p2 && sudo umount /dev/mmcblk0p1` and `sudo mount /dev/mmcblk0p1 /media/cy/raspi`
