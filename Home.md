@@ -1,1 +1,1 @@
-Welcome to the Raspi wiki!
+Personal wiki: collection of commands useful to navigate through/work with Linux/Raspi
