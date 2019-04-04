@@ -6,6 +6,7 @@
 
 #### Copying files via scp
 - `scp src dest` and `scp -r srcdir dest` for folders
+- -P for Port. Unlike ssh, you need a capital P
 
 - eg `$ scp root@raspberrypi3.local:~/losci/test/SDL2_hello.cpp /home/cy/Documents/uni/PCSE/code`
 - rsync is an alternative
