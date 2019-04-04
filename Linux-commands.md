@@ -17,7 +17,7 @@
 - copy directories `cp -r source dest` [Achtung: move out of source first]
 - copy file/s `cp source/. dest # moves all files in source to dest`
 - `rm rmdir mkdir` if dir not empty use `rm -rf #don't prompt regardless of file permissions`
-- `tar xvfj filename.tar.bz2` #xvfz für tar.gz x-extract v-verbose f-file z-gzip(gz)
+- `tar xvfj filename.tar.bz2` #xvf für tar.gz x-extract v-verbose f-file
 - 'df -h' partitions + diskusage `du -hs srcdir` for diskusage of dir human readable/summarize
 - [resize root sd card](https://raspberrypi.stackexchange.com/questions/499/how-can-i-resize-my-root-partition)
 - `sudo umount /dev/mmcblk0p2 && sudo umount /dev/mmcblk0p1` and `sudo mount /dev/mmcblk0p1 /media/cy/raspi`
