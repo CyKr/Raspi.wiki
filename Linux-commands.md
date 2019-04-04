@@ -19,7 +19,7 @@
 - `rm rmdir mkdir` if dir not empty use `rm -rf #don't prompt regardless of file permissions`
 - `tar xvfj filename.tar.bz2` #xvfz für tar.gz x-extract v-verbose f-file z-gzip(gz)
 - 'df -h' partitions + diskusage `du -hs srcdir` for diskusage of dir human readable/summarize
-- https://raspberrypi.stackexchange.com/questions/499/how-can-i-resize-my-root-partition[resize root sd card]
+- https://raspberrypi.stackexchange.com/questions/499/how-can-i-resize-my-root-partition [resize root sd card]
 - `sudo umount /dev/mmcblk0p2 && sudo umount /dev/mmcblk0p1` and `sudo mount /dev/mmcblk0p1 /media/cy/raspi`
 - `sudo dd if=/dev/mmcblk0 of=~/raspisave/image_ttf.iso status=progress` to backup sd card. swap if and of to write to sd card
 - autostart services `update-rc.d servicename defaults` and `update-rc.d -f servicename remove`
