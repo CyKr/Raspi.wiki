@@ -20,10 +20,10 @@ std::string::size_type unsigned integral type that can hold the size of any stri
 
 **3 Working with batches of data**
 - std::streamsize type to represent io sizes. defined in the <ios> header. eg.:
-```cpp
-    std::streamsize precs=std::cout.precision();  
-    std::cout << std::setprecision(3) << somefloat << std::setprecision(precs) << std::endl;  
-    works as well: std::streamsize precs=std::cout.precision(3);//sets precision to 3 and return the old value
+```
+   std::streamsize precs=std::cout.precision();  
+   std::cout << std::setprecision(3) << somefloat << std::setprecision(precs) << std::endl;  
+   works as well: std::streamsize precs=std::cout.precision(3);//sets precision to 3 and return the old value
 ```
 - vector<T>::size_type vsize=v.size(); size type for vector. typedef type vec_sz recommended
 sort(v.begin(), v.end()); to sort in non decreasing order
