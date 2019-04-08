@@ -27,7 +27,7 @@ However, since + is left associative `s1="this" + s2 + "is possible"`
    works as well: std::streamsize precs=std::cout.precision(3);//sets precision to 3 and return the old value
    ```
 - `vector<T>::size_type vsize=v.size();` size type for vector. typedef type vec_sz recommended
-`sort(v.begin(), v.end());` to sort in non decreasing order
+`sort(v.begin(), v.end());` to sort in non decreasing order  
 `while(std::cin >> x);` read until error state  
 
 **4 - Organizing programs and data**
