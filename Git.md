@@ -6,12 +6,20 @@
 
 ### editing and updating a repo
 1. edit or create files in your working dir
-2. add them to your index via\
-  ```git add <filename>` or `git add *```
+2. add them to your index/staging-area via\
+  `git add <filename>` or `git add *` => unstage:`git reset HEAD filename`
 3. list uncommited changes\
  `git status`
 4. to commit the edits(adding them to your head) use\
   `git commit -m "Commit message"`
+5. add forgotten changes to your last commit. results in 1 commit\
+ `git commit -m "first commit"`\
+ `git add forgotten_file`\
+ `git commit --amend`
+6. Commit history\
+  `git log`
+7. remove local edits to a file. **!irreversible**\
+ `git checkout -- <file>`
 
 ### pushing your head to a remote repo
 - `git push origin master #replace master for the branch you want to push`
@@ -36,3 +44,7 @@
  `git merge <branchname>`
 - preview changes resulting from merging use:\
  `git diff <source_branch> <target_branch>`
+
+### rebase
+- rebases your branch under master. removes fork in commit history.
+ `git checkout branchName; git rebase master; git checkout master; git merge branchName(; git branch -d branchName)`
