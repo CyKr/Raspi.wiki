@@ -10,12 +10,15 @@ Install [VirtualBox](https://www.virtualbox.org/wiki/Downloads) and the USB Exte
 >bidirectional clipboard
 
 Download [Lubuntu](https://lubuntu.me/downloads/) and mount the iso in VB.
-Run: `sudo apt-get update && sudo apt-get upgrade`
+Run: `sudo apt-get update && sudo apt-get upgrade` 
+ 
 **Shared Clipboard/Drag&Drop**  
-*  In VirtualBox go to Devices and Select Mount GuestAdditions. Iso will be mounted at ´/media/username/VBox**GuestAdditions/Vbox..`. In mounted folder run  
-`sudo apt-get install -y dkms build-essential linux-headers-generic linux-headers-$(uname -r).`  
-and `sudo su; ./VBoxLinuxAdditions.run`  
-*  unmount the iso and restart the system `sudo shutdown -r now`  
+*  In VirtualBox go to Devices and Select Mount GuestAdditions. Iso will be mounted at  
+     `/media/username/VBox**GuestAdditions/Vbox..`  
+*  Cd to that folder and run  
+    * `sudo apt-get install -y dkms build-essential linux-headers-generic linux-headers-$(uname -r).`  
+    * `sudo su; ./VBoxLinuxAdditions.run`  
+*  unmount the iso and restart the system (`sudo shutdown -r now`)  
 ### VSCode & ESP-IDF
 To start programming the ESP32 you need to Install the Toolchain, Build tools and ESP-IDF manually or use the [ESP-IDF VS Code Extension](https://github.com/espressif/vscode-esp-idf-extension). [Click](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/get-started/index.html) for more details.  
 **Prerequisites**  
