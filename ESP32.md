@@ -53,5 +53,7 @@ crw-rw---- 1 root dialout 188, 1 Jul 10 19:04 /dev/ttyUSB1
 ```
 The first device is connected to the JTAG port, the second to the UART port.
 Read and write access of the serial port is needed. [doc](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/get-started/establish-serial-connection.html):  
-`sudo usermod -a -G dialout $USER`
-In VSCode to flash and monitor the ESP32 press F1 and click `ESP-IDF: Select port to use` and select `/dev/ttyUSB1`. Now press F1 and select **ESP-IDF: Flash your device**. Pressing F1 again and selecting **ESP-IDF: Monitor your device** will open the serial monitor.
+`sudo usermod -a -G dialout $USER`  
+In VSCode to flash and monitor the ESP32 press F1 and click  
+`ESP-IDF: Select port to use` and select `/dev/ttyUSB1`.  
+Now press F1 and select `ESP-IDF: Flash your device`. Pressing F1 again and selecting `ESP-IDF: Monitor your device` will open the serial monitor.  
