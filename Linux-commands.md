@@ -12,6 +12,7 @@
 - rsync is an alternative
 
 ### Linux commands
+- `sudo apt-get update` && `sudo apt-get upgrade` 
 - `wget URL -P destdir`
 - `mv [Options(-i(prompt),-v,-u)] source dest`
 - copy directories `cp -r source dest` [Achtung: move out of source first]
