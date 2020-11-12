@@ -12,7 +12,7 @@ Install [VirtualBox](https://www.virtualbox.org/wiki/Downloads) and the USB Exte
 Download [Lubuntu](https://lubuntu.me/downloads/) and mount the iso in VB.
 Run: `sudo apt-get update && sudo apt-get upgrade`
 
-### Visual Studio Code 
+### VSCode & ESP-IDF
 To start programming the ESP32 you need to Install the Toolchain, Build tools and ESP-IDF manually or use the [ESP-IDF VS Code Extension](https://github.com/espressif/vscode-esp-idf-extension). [Click](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/get-started/index.html) for more details.  
 **Prerequisites**  
 * [Download VS Code](https://code.visualstudio.com/docs/setup/linux) and run:
@@ -23,7 +23,8 @@ To start programming the ESP32 you need to Install the Toolchain, Build tools an
 `sudo apt-get install python3 python3-pip python3-setuptools`  
 * Make python3 the default interpreter:  
 `sudo update-alternatives --install /usr/bin/python python /usr/bin/python3 10`  
-**ESP-IDF Extension**
+
+**ESP-IDF Extension**  
 To prevent an error during installation, first run:  
 `sudo apt-get install python3-venv`  
 Install the VSCode Extension and follow their onboarding [guide](https://github.com/espressif/vscode-esp-idf-extension/blob/master/docs/ONBOARDING.md).  
