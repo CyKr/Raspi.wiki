@@ -28,3 +28,17 @@ To start programming the ESP32 you need to Install the Toolchain, Build tools an
 To prevent an error during installation, first run:  
 `sudo apt-get install python3-venv`  
 Install the VSCode Extension and follow their onboarding [guide](https://github.com/espressif/vscode-esp-idf-extension/blob/master/docs/ONBOARDING.md).  
+To remove include related errors, build the project once and then replace the contents of `c_cpp_properties.json` with the following code:
+```
+{
+    "configurations": [
+        {
+            "name": "Linux",
+            "cStandard": "c11",
+            "cppStandard": "c++17",
+            "compileCommands": "${workspaceFolder}/build/compile_commands.json"
+        }
+    ],
+    "version": 4
+}
+```
