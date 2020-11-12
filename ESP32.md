@@ -11,7 +11,11 @@ Install [VirtualBox](https://www.virtualbox.org/wiki/Downloads) and the USB Exte
 
 Download [Lubuntu](https://lubuntu.me/downloads/) and mount the iso in VB.
 Run: `sudo apt-get update && sudo apt-get upgrade`
-
+**Shared Clipboard/Drag&Drop**  
+*  In VirtualBox go to Devices and Select Mount GuestAdditions. Iso will be mounted at ´/media/username/VBox**GuestAdditions/Vbox..`. In mounted folder run  
+`sudo apt-get install -y dkms build-essential linux-headers-generic linux-headers-$(uname -r).`  
+and `sudo su; ./VBoxLinuxAdditions.run`  
+*  unmount the iso and restart the system `sudo shutdown -r now`  
 ### VSCode & ESP-IDF
 To start programming the ESP32 you need to Install the Toolchain, Build tools and ESP-IDF manually or use the [ESP-IDF VS Code Extension](https://github.com/espressif/vscode-esp-idf-extension). [Click](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/get-started/index.html) for more details.  
 **Prerequisites**  
@@ -43,7 +47,7 @@ To remove include related [errors](https://github.com/espressif/vscode-esp-idf-e
 }
 ```  
 ### Flashing the device
-Connect the ESP32-Board to the host machine. Click the USB symbol in the bottom right corner in VirtualBox and add the USB FTDI Dual RS323-HS Device. Open a terminal and run:  
+*  Connect the ESP32-Board to the host machine. Click the USB symbol in the bottom right corner in VirtualBox and add the USB FTDI Dual RS323-HS Device. Open a terminal and run:  
 `ls -l /dev/ttyUSB*`  
 Output should look like this:  
 ```
@@ -51,9 +55,10 @@ user-name@computer-name:~/esp$ ls -l /dev/ttyUSB*
 crw-rw---- 1 root dialout 188, 0 Jul 10 19:04 /dev/ttyUSB0
 crw-rw---- 1 root dialout 188, 1 Jul 10 19:04 /dev/ttyUSB1
 ```
-The first device is connected to the JTAG port, the second to the UART port.
+*  The first device is connected to the JTAG port, the second to the UART port.
 Read and write access of the serial port is needed. [doc](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/get-started/establish-serial-connection.html):  
-`sudo usermod -a -G dialout $USER`  
-In VSCode to flash and monitor the ESP32 press F1 and click  
+`sudo usermod -a -G dialout $USER` -> Relog!    
+Alternativ: `sudo chmod 666 both_usb_devices`
+*  In VSCode to flash and monitor the ESP32 press F1 and click  
 `ESP-IDF: Select port to use` and select `/dev/ttyUSB1`.  
 Now press F1 and select `ESP-IDF: Flash your device`. Pressing F1 again and selecting `ESP-IDF: Monitor your device` will open the serial monitor.  
