@@ -108,3 +108,6 @@ press the enable button on your board to start the program
 **Start Debugging**  
 * after starting OpenOCD and installing the missing libraries you can now launch GDB:  
 `xtensa-esp32-elf-gdb -x gdbinit build/blink.elf`
+## Error handling
+# OpenOCD
+* if you cant start OpenOCD type `lsof -nP -i4TCP:6666 | grep LISTEN` to check if there is an old instance running. Use `kill` to terminate.
