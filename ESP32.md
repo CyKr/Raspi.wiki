@@ -50,6 +50,9 @@ To remove include related [errors](https://github.com/espressif/vscode-esp-idf-e
     "version": 4
 }
 ```  
+**Run tools from commandline**
+To run the tools from the commandline e.g. `idf.py menuconfig` you have to add the tools to the PATH env variable via:  
+`. $HOME/esp-idf/export.sh` //docs give wrong installation path
 ***
 ### Flashing the device
 *  Connect the ESP32-Board to the host machine. Click the USB symbol in the bottom right corner in VirtualBox and add the USB FTDI Dual RS323-HS Device. Open a terminal and run:  
@@ -69,7 +72,18 @@ Alternativ: `sudo chmod 666 both_usb_devices`
 Now press F1 and select `ESP-IDF: Flash your device`. Pressing F1 again and selecting `ESP-IDF: Monitor your device` will open the serial monitor.  
 ***
 ### JTAG Debugging
-The ESP-WROVER-Kit's FTDI FT2232HL chip allows to use JTAG debugging through the USB interface. To enable JTAG debugging set the following jumpers on your board:  
+The ESP-WROVER-Kit's FTDI FT2232HL chip allows to use [JTAG debugging](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-guides/jtag-debugging/configure-ft2232h-jtag.html) through the USB interface. To enable JTAG debugging set the following jumpers on your board:  
 [wrover gpio mapping](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/hw-reference/esp32/get-started-wrover-kit.html#allocation-of-esp32-pins)  
-![](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/_images/esp-wrover-kit-v4.1-jp2-jtag.jpg)
+![](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/_images/esp-wrover-kit-v4.1-jp2-jtag.jpg)  
+* OpenOCD needs access to both USB ports. Running `lsusb` should yield:  
+> Bus 001 Device 002: ID 0403:6010 Future Technology Devices International, Ltd FT2232C/D/H Dual UART/FIFO IC  
+> Vendor ID: 0403 and Product ID: 6010
+There are predefined permission rules for our target(esp32). Searching openocd `contrib/60-openocd.rules` gives:  
+> # Espressif dev kit FTDI  
+> ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6010", MODE="660", GROUP="plugdev", TAG+="uaccess"
+Just copy the file to `/etc/udev/rules.d` by running the following command:  
+`scp /home/USER/.espressif/tools/openocd-esp32/v0.10.0-esp32-20191114/openocd-esp32/share/openocd/contrib/60-openocd.rules /etc/udev/rules.d`  
+* make sure the current user is part of the plugdev group. run: `groups $User` and `sudo useradd -G plugdev $User` if needed.
+* you should now be able to [run OpenOCD](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-guides/jtag-debugging/index.html#jtag-debugging-run-openocd) via:  
+`openocd -f board/esp32-wrover-kit-3.3v.cfg`
 
