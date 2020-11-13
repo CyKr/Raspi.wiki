@@ -1,5 +1,5 @@
 ## Setup
-Development is done in VirtualBox running Lubuntu 20.04.1 LTS on Windows 10.
+Development is done in VirtualBox running Lubuntu 20.04.1 LTS on Windows 10. Board: [ESP-WROVER-KIT V4.1](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/hw-reference/esp32/get-started-wrover-kit.html)
 ### VirtualBox + Lubuntu
 Install [VirtualBox](https://www.virtualbox.org/wiki/Downloads) and the USB Extension Pack for USB 2.0/3.0 support. [Guide](https://techbland.com/how-to-install-lubuntu-on-virtualbox-on-windows/).
 >Settings:
@@ -19,6 +19,7 @@ Run: `sudo apt-get update && sudo apt-get upgrade`
     * `sudo apt-get install -y dkms build-essential linux-headers-generic linux-headers-$(uname -r).`  
     * `sudo su; ./VBoxLinuxAdditions.run`  
 *  unmount the iso and restart the system (`sudo shutdown -r now`)  
+***
 ### VSCode & ESP-IDF
 To start programming the ESP32 you need to Install the Toolchain, Build tools and ESP-IDF manually or use the [ESP-IDF VS Code Extension](https://github.com/espressif/vscode-esp-idf-extension). [Click](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/get-started/index.html) for more details.  
 **Prerequisites**  
@@ -49,6 +50,7 @@ To remove include related [errors](https://github.com/espressif/vscode-esp-idf-e
     "version": 4
 }
 ```  
+***
 ### Flashing the device
 *  Connect the ESP32-Board to the host machine. Click the USB symbol in the bottom right corner in VirtualBox and add the USB FTDI Dual RS323-HS Device. Open a terminal and run:  
 `ls -l /dev/ttyUSB*`  
@@ -65,3 +67,9 @@ Alternativ: `sudo chmod 666 both_usb_devices`
 *  In VSCode to flash and monitor the ESP32 press F1 and click  
 `ESP-IDF: Select port to use` and select `/dev/ttyUSB1`.  
 Now press F1 and select `ESP-IDF: Flash your device`. Pressing F1 again and selecting `ESP-IDF: Monitor your device` will open the serial monitor.  
+***
+### JTAG Debugging
+The ESP-WROVER-Kit's FTDI FT2232HL chip allows to use JTAG debugging through the USB interface. To enable JTAG debugging set the following jumpers on your board:  
+[wrover gpio mapping](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/hw-reference/esp32/get-started-wrover-kit.html#allocation-of-esp32-pins)  
+![](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/_images/esp-wrover-kit-v4.1-jp2-jtag.jpg)
+
