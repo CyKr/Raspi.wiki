@@ -50,7 +50,7 @@ To remove include related [errors](https://github.com/espressif/vscode-esp-idf-e
     "version": 4
 }
 ```  
-**Run tools from commandline**
+**Run tools from commandline**  
 To run the tools from the commandline e.g. `idf.py menuconfig` you have to add the tools to the PATH env variable via:  
 `. $HOME/esp-idf/export.sh` //docs give wrong installation path
 ***
@@ -77,13 +77,34 @@ The ESP-WROVER-Kit's FTDI FT2232HL chip allows to use [JTAG debugging](https://d
 ![](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/_images/esp-wrover-kit-v4.1-jp2-jtag.jpg)  
 * OpenOCD needs access to both USB ports. Running `lsusb` should yield:  
 > Bus 001 Device 002: ID 0403:6010 Future Technology Devices International, Ltd FT2232C/D/H Dual UART/FIFO IC  
-> Vendor ID: 0403 and Product ID: 6010
+> Vendor ID: 0403 and Product ID: 6010  
+
 There are predefined permission rules for our target(esp32). Searching openocd `contrib/60-openocd.rules` gives:  
-> # Espressif dev kit FTDI  
-> ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6010", MODE="660", GROUP="plugdev", TAG+="uaccess"
+> \#Espressif dev kit FTDI  
+> ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6010", MODE="660", GROUP="plugdev", TAG+="uaccess"  
+
 Just copy the file to `/etc/udev/rules.d` by running the following command:  
 `scp /home/USER/.espressif/tools/openocd-esp32/v0.10.0-esp32-20191114/openocd-esp32/share/openocd/contrib/60-openocd.rules /etc/udev/rules.d`  
 * make sure the current user is part of the plugdev group. run: `groups $User` and `sudo useradd -G plugdev $User` if needed.
 * you should now be able to [run OpenOCD](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-guides/jtag-debugging/index.html#jtag-debugging-run-openocd) via:  
 `openocd -f board/esp32-wrover-kit-3.3v.cfg`
+* GDB isn't [_**yet**_](https://github.com/espressif/esp-idf/issues/5284#issuecomment-632754358) build with Python 3 libaries. For now you need to install the python 2.7 libararies via:  
+`apt-get install libpython2.7-dev`  
+* Before [using](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-guides/jtag-debugging/using-debugger.html#jtag-debugging-using-debugger-command-line) gdb create a configuration file in you project folder `touch gdbinit` and paste the following:  
+```
+target remote :3333
+set remote hardware-watchpoint-limit 2 //two hardware breakpoints
+mon reset halt //reset chip and halt CPUs
+flushregs // get new state
+thb app_main //hardware breakpoint at app_main
+c //resume program. will stop at hw breakpoint
+```  
+***
+* build and flash as usual (USB1 UART) or through JTAG via `. $HOME/esp-idf/export.sh` and:  
+`openocd -f board/esp32-wrover-kit-3.3v.cfg -c "program_esp ./build/filename.bin 0x10000 verify exit"`  
+press the enable button on your board to start the program
+***
 
+**Start Debugging**  
+* after starting OpenOCD and installing the missing libraries you can now launch GDB:  
+`xtensa-esp32-elf-gdb -x gdbinit build/blink.elf`
