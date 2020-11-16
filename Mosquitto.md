@@ -1,5 +1,5 @@
 ## Setup
-* To [install](http://www.steves-internet-guide.com/install-mosquitto-linux/) Mosquitto simply run
+* To [install](http://www.steves-internet-guide.com/install-mosquitto-linux/) Mosquitto on Ubuntu simply run. [click](https://github.com/eclipse/mosquitto) for other OS.
 ```
     sudo apt-add-repository ppa:mosquitto-dev/mosquitto-ppa
     sudo apt-get update
