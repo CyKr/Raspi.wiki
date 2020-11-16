@@ -1,5 +1,5 @@
 ## Setup
-* To install Mosquitto simply run
+* To [install](http://www.steves-internet-guide.com/install-mosquitto-linux/) Mosquitto simply run
 ```
     sudo apt-add-repository ppa:mosquitto-dev/mosquitto-ppa
     sudo apt-get update
@@ -7,7 +7,7 @@
     sudo apt-get install mosquitto-clients
     sudo apt clean
 ```  
-* mosquitto is [installed](http://www.steves-internet-guide.com/install-mosquitto-linux/) as a service and autorun on startup. to disable:  
+* mosquitto is installed as a service and autorun on startup. to disable:  
 `systemctl disable mosquitto  // enable, start, stop, status`  
 * to list all services use: `systemctl list-units --type=service --state=active`  
 ## Usage
