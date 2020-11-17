@@ -55,7 +55,7 @@ To run the tools from the commandline e.g. `idf.py menuconfig` you have to add t
 `. $HOME/esp-idf/export.sh` //docs give wrong installation path
 ***
 ### Flashing the device
-*  Connect the ESP32-Board to the host machine. Click the USB symbol in the bottom right corner in VirtualBox and add the USB FTDI Dual RS323-HS Device. Open a terminal and run:  
+*  Connect the ESP32-Board to the host machine. Click the USB symbol in the bottom right corner in VirtualBox and add the USB FTDI Dual RS323-HS Device. (Set a USB-filter in VBOX to auto connect) Open a terminal and run:  
 `ls -l /dev/ttyUSB*`  
 Output should look like this:  
 ```
