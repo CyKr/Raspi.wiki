@@ -25,4 +25,4 @@
 `systemctl stop mosquitto; mosquitto -v; mosquitto_sub -h localhost -t "test"; mosquitto_pub -h localhost -t "test" -m "hi"`  
 * configure your MQTT Client's IP and PORT accordingly.
 ## TODO
-* QOS Settings, TLS, USER/PASS, staticIP/Portforwarding
+* sophisticated Setting, eg. QOS Settings, TLS, USER/PASS, staticIP/Portforwarding
