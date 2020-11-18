@@ -85,7 +85,20 @@ There are predefined permission rules for our target(esp32). Searching openocd `
 
 Just copy the file to `/etc/udev/rules.d` by running the following command:  
 `scp /home/USER/.espressif/tools/openocd-esp32/v0.10.0-esp32-20191114/openocd-esp32/share/openocd/contrib/60-openocd.rules /etc/udev/rules.d`  
-* make sure the current user is part of the plugdev group. run: `groups $User` and `sudo useradd -G plugdev $User` if needed.
+* make sure the current user is part of the plugdev group. run: `groups $User` and `sudo useradd -G plugdev $User` if needed.  
+
+**OpenOCD + ESP Debug Adapter**  
+* add the following settings to your local or global settings.json (.config/Code/User/settings.json):  
+```
+  "idf.port": "/dev/ttyUSB1",
+  "idf.openOcdConfigs": [
+    "interface/ftdi/esp32_devkitj_v1.cfg",
+    "board/esp32-wrover-kit-3.3v.cfg"
+  ]
+```  
+* build(CTRL+E B) and flash(CTRL+E F) your device. set breakpoints in VSCode and press **F5**.  
+
+**OpenOCD + GDB**  
 * you should now be able to [run OpenOCD](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-guides/jtag-debugging/index.html#jtag-debugging-run-openocd) via:  
 `openocd -f board/esp32-wrover-kit-3.3v.cfg`
 * GDB isn't [_**yet**_](https://github.com/espressif/esp-idf/issues/5284#issuecomment-632754358) build with Python 3 libaries. For now you need to install the python 2.7 libararies via:  
@@ -99,6 +112,8 @@ flushregs // get new state
 thb app_main //hardware breakpoint at app_main
 c //resume program. will stop at hw breakpoint
 ```  
+**TODO**  
+* edit launch.json to use gdb in vscode
 ***
 * build and flash as usual (USB1 UART) or through JTAG via `. $HOME/esp-idf/export.sh` and:  
 `openocd -f board/esp32-wrover-kit-3.3v.cfg -c "program_esp ./build/filename.bin 0x10000 verify exit"`  
@@ -106,8 +121,9 @@ press the enable button on your board to start the program
 ***
 
 **Start Debugging**  
-* after starting OpenOCD and installing the missing libraries you can now launch GDB:  
-`xtensa-esp32-elf-gdb -x gdbinit build/blink.elf`
+* simply press **F5** (default esp idf debug adapter)
+* OR gbd:  
+`xtensa-esp32-elf-gdb -x gdbinit build/YOURFILENAME.elf`
 ## Error handling
-# OpenOCD
+### OpenOCD
 * if you cant start OpenOCD type `lsof -nP -i4TCP:6666 | grep LISTEN` to check if there is an old instance running. Use `kill` to terminate.
