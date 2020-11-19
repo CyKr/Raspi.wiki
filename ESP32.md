@@ -3,7 +3,7 @@ Development is done in VirtualBox running Lubuntu 20.04.1 LTS on Windows 10. Boa
 ### VirtualBox + Lubuntu
 Install [VirtualBox](https://www.virtualbox.org/wiki/Downloads) and the USB Extension Pack for USB 2.0/3.0 support. [Guide](https://techbland.com/how-to-install-lubuntu-on-virtualbox-on-windows/).
 >Settings:
->4GB RAM, 
+>2GB RAM, 
 >20GB Memory, 
 >Proccessors: 2, 
 >Video Memory: max(128mb), 
