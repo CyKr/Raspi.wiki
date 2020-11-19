@@ -79,9 +79,9 @@ require_certificate true
 use_identity_as_username true
 ```  
 * restart the service. `sudo systemctl start/stop mosquitto` and test your configuration  
-`sudo tail -f /var/log/mosquitto/mosquitto.log`
-`sudo mosquitto_sub -h BROKER_IP -t "#" -p 8883 -d --cert client.crt --key client.key --cafile ca.crt`
-`mosquitto_pub -h BROKER_IP -t "/topic/qos0" -m "respond" -p 8883 -d --cert client.crt --key client.key --cafile ca.crt `
+`sudo tail -f /var/log/mosquitto/mosquitto.log`  
+`sudo mosquitto_sub -h BROKER_IP -t "#" -p 8883 -d --cert client.crt --key client.key --cafile ca.crt`  
+`mosquitto_pub -h BROKER_IP -t "/topic/qos0" -m "respond" -p 8883 -d --cert client.crt --key client.key --cafile ca.crt `  
 * copy the client.crt, client.key and ca.crt to your ESP32 Project folder.  
 ## TODO
 * sophisticated settings, eg. QOS Settings, staticIP/Portforwarding
