@@ -23,6 +23,13 @@
 - [resize root sd card](https://raspberrypi.stackexchange.com/questions/499/how-can-i-resize-my-root-partition)
 - `sudo umount /dev/mmcblk0p2 && sudo umount /dev/mmcblk0p1` and `sudo mount /dev/mmcblk0p1 /media/cy/raspi`
 - `sudo dd if=/dev/mmcblk0 of=~/raspisave/image_ttf.iso status=progress` to backup sd card. swap if and of to write to sd card
-- autostart services systemctl disable <service>  // systemctl start <service>
+- autostart services systemctl disable <service>  // systemctl start/stop/enable <service>
 - autostart services[Ubunut<14] `update-rc.d servicename defaults` and `update-rc.d -f servicename remove`
 - start/stop services `sudo service servicename start/stop` or `/etc/init.d/serivcename start/stop`
+
+### Swap File
+- `sudo fallocate -l 1G FILENAME && sudo chmod 600 FILENAME`
+- `sudo mkswap FILENAME; sudo swapon FILENAME; swapon --show; free`
+- backup: `sudo cp /etc/fstab /etc/fstab.back`
+- `echo 'FILENAME none swap sw 0 0' | sudo tee -a /etc/fstab`
+- for swap priority/frequency/sizeadjustments etc: [see](https://itsfoss.com/create-swap-file-linux/)
