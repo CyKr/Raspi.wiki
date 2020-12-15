@@ -127,3 +127,6 @@ press the enable button on your board to start the program
 ## Error handling
 ### OpenOCD
 * if you cant start OpenOCD type `lsof -nP -i4TCP:6666 | grep LISTEN` to check if there is an old instance running. Use `kill` to terminate.
+
+# ESP-IDF Windows
+added later
