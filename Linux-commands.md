@@ -32,5 +32,5 @@
 - `sudo fallocate -l 1G FILENAME && sudo chmod 600 FILENAME`
 - `sudo mkswap FILENAME; sudo swapon FILENAME; swapon --show; free`
 - backup: `sudo cp /etc/fstab /etc/fstab.back`
-- `echo 'FILENAME none swap sw 0 0' | sudo tee -a /etc/fstab`
+- `echo 'FULL_PATH_TO_FILENAME none swap sw 0 0' | sudo tee -a /etc/fstab`
 - for swap priority/frequency/sizeadjustments etc: [see](https://itsfoss.com/create-swap-file-linux/)
