@@ -2,7 +2,7 @@
 - set your ipv4 network to local link only
 - type `ssh root@raspberrypi3.local`
 - to shutdown type `sudo shutdown -h now` [-r to restart]
-
+- `echo 'alias sshpi='ssh pi@IP'" | sudo tee -a ~/.bash_aliases`
 
 #### Copying files via scp
 - `scp src dest` and `scp -r srcdir dest` for folders
@@ -12,7 +12,7 @@
 - rsync is an alternative
 
 ### Linux commands
-- search for #1 and replace with #2: `sed -i 's/arm-linux-gnueabi-/arm-linux-gnueabihf-/g'
+- search for #1 and replace with #2: `sed -i 's/arm-linux-gnueabi-/arm-linux-gnueabihf-/g'`
 - `sudo apt-get update` && `sudo apt-get upgrade` 
 - `wget URL -P destdir`
 - `mv [Options(-i(prompt),-v,-u)] source dest`
@@ -24,7 +24,7 @@
 - [resize root sd card](https://raspberrypi.stackexchange.com/questions/499/how-can-i-resize-my-root-partition)
 - `sudo umount /dev/mmcblk0p2 && sudo umount /dev/mmcblk0p1` and `sudo mount /dev/mmcblk0p1 /media/cy/raspi`
 - `sudo dd if=/dev/mmcblk0 of=~/raspisave/image_ttf.iso status=progress` to backup sd card. swap if and of to write to sd card
-- autostart services systemctl disable <service>  // systemctl start/stop/enable <service>
+- autostart services `systemctl disable <service>  // systemctl start/stop/enable <service>`
 - autostart services[Ubunut<14] `update-rc.d servicename defaults` and `update-rc.d -f servicename remove`
 - start/stop services `sudo service servicename start/stop` or `/etc/init.d/serivcename start/stop`
 
