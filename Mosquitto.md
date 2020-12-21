@@ -87,5 +87,5 @@ use_identity_as_username true
 * sophisticated settings, eg. QOS Settings, staticIP/Portforwarding
 ## Problems
 * you might need to restart your network-adapter after connecting to the ESP32:  
-`ifdown enp0s8; ifup enp0s8 //replace with wifi-bridge-adapter`  
-* don't forget to set rwx permissions if needed
+`sudo ifconfig enp0s8 down; sudo ifconfig enp0s8 down//replace with wifi-bridge-adapter`  
+* don't forget to set rwx permissions if needed (sudo chmod ugoa-+=rwx)
