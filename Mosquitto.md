@@ -30,7 +30,7 @@
 * In VBox you have to add a bridge adapter(Netzwerkbrücke) for your Wireless Network Card. Click Expand and choose **Intel... MT Server** as adapter type.
 * In your guest system: type `ifconfig` to see your wifi adapters IP. This IP is used to connect our ESP32 MQTT Client to Mosquitto.
 * Bind Mosquitto to the correct IP by creating a .conf and placing it in `/etc/mosquitto/conf.d/`
-`echo "bind_address CORRECT_IP" | cat - > test.conf ; sudo mv ./test.conf /etc/mosquitto/conf.d/"` 
+`echo "allow_anonymous true$'\n'listener 1883" | cat - > test.conf ; sudo mv ./test.conf /etc/mosquitto/conf.d/` 
 * start and test your broker
 `systemctl stop mosquitto; systemctl start mosquitto; mosquitto_sub -h BROKER_IP -t "test"; mosquitto_pub -h BROKER_IP -t "test" -m "hi"`  
 * configure your MQTT Client's IP and PORT accordingly.
@@ -97,5 +97,5 @@ use_identity_as_username true
 * sophisticated settings, eg. QOS Settings, staticIP/Portforwarding
 ## Problems
 * you might need to restart your network-adapter after connecting to the ESP32:  
-`sudo ifconfig enp0s8 down; sudo ifconfig enp0s8 down//replace with wifi-bridge-adapter`  
+`sudo ifconfig enp0s8 down; sudo ifconfig enp0s8 up//replace with wifi-bridge-adapter`  
 * don't forget to set rwx permissions if needed (sudo chmod ugoa-+=rwx)
