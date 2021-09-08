@@ -6,7 +6,17 @@
     sudo apt-get install mosquitto
     sudo apt-get install mosquitto-clients
     sudo apt clean
-```  
+```
+**Raspi[(Raspbian Lite Buster)](https://stevessmarthomeguide.com/install-mosquitto-raspberry-pi/)**
+```
+    wget http://repo.mosquitto.org/debian/mosquitto-repo.gpg.key
+    sudo apt-key add mosquitto-repo.gpg.key
+    cd /etc/apt/sources.list.d/
+    sudo wget http://repo.mosquitto.org/debian/mosquitto-buster.list
+    sudo apt-get update
+    sudo apt-get install mosquitto
+    sudo apt-get install mosquitto-clients
+```
 * mosquitto is installed as a service and autorun on startup. to disable:  
 `systemctl disable mosquitto  // enable, start, stop, status`  
 * to list all services use: `systemctl list-units --type=service --state=active`  
