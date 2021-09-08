@@ -20,7 +20,7 @@
 * mosquitto is installed as a service and autorun on startup. to disable:  
 `systemctl disable mosquitto  // enable, start, stop, status`  
 * to list all services use: `systemctl list-units --type=service --state=active`  
-## Config
+## [Config](https://mosquitto.org/man/mosquitto-conf-5.html)
 * default conf file **mosquitto.conf** is located in the /etc/mosquitto/ folder
 * mosquitto auto loads .conf files located in `/etc/mosquitto/conf.d/` **only if run as a service**
 * To start mosquitto using a configuration file use the following command:  
