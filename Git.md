@@ -11,7 +11,7 @@
 3. list uncommited changes\
  `git status`
 4. to commit the edits(adding them to your head) use\
-  `git commit -m "Commit message"`
+  `git commit -m "Commit message"` or `-eF msg.txt` (-e to edit the file)
 5. add forgotten changes to your last commit. results in 1 commit\
  `git commit -m "first commit"`\
  `git add forgotten_file`\
@@ -48,3 +48,16 @@
 ### rebase
 - rebases your branch under master. removes fork in commit history.
  `git checkout branchName; git rebase master; git checkout master; git merge branchName(; git branch -d branchName)`
+
+### patch
+- make changes to file locally (dont stage them), then run: `git diff [optional file] > 0001-hotfix.patch`
+- to undo the changes made after creating the patchfile, run: `git clean -xf[d]`
+> #-n Probelauf, -x remove ignored files, -f untracked files, -d include untracked dirs
+
+### show older versions
+- `git show REVISION:/path/to/file`
+- `git show HEAD~4:file` #shows difference between HEAD and the previous 4 commits.
+
+### tags
+- `git tag -a v0.00.00 -m "release tag for xxx"`
+
