@@ -7,7 +7,9 @@
 ### editing and updating a repo
 1. edit or create files in your working dir
 2. add them to your index/staging-area via\
-  `git add <filename>` or `git add *` => unstage:`git reset HEAD filename`
+  `git add <filename>` or `git add *`\
+  unstage and keep files:`git restore --staged filename`\
+  unstage and delete files:`git reset HEAD filename`
 3. list uncommited changes\
  `git status`
 4. to commit the edits(adding them to your head) use\
@@ -30,6 +32,7 @@
 - create a new branch and switch to it with\
  `git checkout -b <branchname>`
 - list branches with: `git branch`
+- pull a remote branch to your local branch: `git pull origin remotebranch[:localbranch]` you can omit localbranch if the branch names match 
 - switch branches via\
  `git checkout <branchname>`
 - to delete a branch use\
@@ -46,6 +49,7 @@
  `git diff <source_branch> <target_branch>`
 
 ### rebase
+- **!NOTE!**: Only rebase commits that weren't pushed to a remote repository
 - rebases your branch under master. removes fork in commit history.
  `git checkout branchName; git rebase master; git checkout master; git merge branchName(; git branch -d branchName)`
 
@@ -59,5 +63,8 @@
 - `git show HEAD~4:file` #shows difference between HEAD and the previous 4 commits.
 
 ### tags
-- `git tag -a v0.00.00 -m "release tag for xxx"`
+- `git tag v0.00.00 [-a -m "release tag for xxx"]` (-a adds a description to the tag)
+- Tags are created locally. To push them to the remote repo run:\
+  `git push origin <tag>` (--tags instead of <tag> pushes all your tags)
+- `git tag` to list all tags
 
