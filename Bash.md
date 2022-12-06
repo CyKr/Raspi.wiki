@@ -1,9 +1,12 @@
 ### Arg parsing template:
 ```
 #usage() { echo "<description>"; echo "Usage: ${basename $0} <option>;echo ""; echo "-h print this help message" }
+
 # the below usage function will grep the comments in the getopts block below and print them
-usage() { echo "$0 usage:" && grep "[[:space:]].)\ #" $0 | sed 's/#//' | sed -r 's/([a-z])\)/-\1/'; exit 0; }
+usage() { echo "$0 usage:" && grep "[[:space:]].)\ #" $0 | sed 's/#//' | sed -r 's/([a-z])\)/-\1/'; }
+
 [ $# -eq 0 ] && usage
+
 while getopts d:hu OPTION;
 do
 	case $OPTION in
@@ -30,7 +33,9 @@ if [[ $EUID != 0 ]] ; then
 	exit 1
 fi
 ```
-
+- `OPTARG` - is set to current argument value
+- `h` check for -h without parameters
+- `h:` with parameter
 
 ### Formatted output template:
 - Include the following script in another script via: `. /path/to/script.sh`.  
