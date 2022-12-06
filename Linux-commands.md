@@ -2,7 +2,23 @@
 - set your ipv4 network to local link only
 - type `ssh root@raspberrypi3.local`
 - to shutdown type `sudo shutdown -h now` [-r to restart]
-- `echo 'alias sshpi='ssh pi@IP'" | sudo tee -a ~/.bash_aliases`
+- Create an alias via: `echo 'alias sshpi='ssh pi@IP'" | sudo tee -a ~/.bash_aliases` OR edit your .ssh/config file and add:
+``` 
+Host vmcy
+	HostName 192.168.100.159
+	User cyrano
+```
+
+#### Creating a ssh key
+- `ssh-keygen -t ed25519 -C "your_email@example.com"` OR If you are using a legacy system that doesn't support the Ed25519 algorithm, use:
+`ssh-keygen -t rsa -b 4096 -C "your_email@example.com"`
+- If needed, add your key to the ssh-agend: `ssh-add ~/.ssh/id_ed25519`
+
+#### Adding your key to the remote server:
+`ssh-copy-id -i path/to/key.pub username@remoteHost` OR  
+`cat <Pathtokey>/id_rsa.pub | ssh user@IP 'chmod 700 /home/root; umask 0077; mkdir -p .ssh; cat >> .ssh/authorized_keys && echo "Key copied"'`
+
+
 
 #### Copying files via scp
 - `scp src dest` and `scp -r srcdir dest` for folders
