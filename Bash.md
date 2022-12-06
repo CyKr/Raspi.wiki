@@ -44,6 +44,7 @@ fi
 #!/bin/bash
 
 DEBUG=false
+TIMESTAMP_ENABLE=false
 
 RED="\e[31m"
 YELLOW="\e[33m"
@@ -51,28 +52,30 @@ WHITE="\e[97m"
 GREEN="\e[32m"
 DEFAULT="\e[39m"
 
+UNDERLINED="\e[4m"
+BOLD="\e[1m"
+
 function get_timestamp() {
-  date "+%Y-%m-%d %H:%M:%S"
+  [ ${TIMESTAMP_ENABLE} == true ] && date "+%Y-%m-%d %H:%M:%S "
 }
 
 function echo_error() {
-	echo -e "$(get_timestamp) ${RED}[ERROR]: ${1}${DEFAULT}" >&2
+	echo -e "$(get_timestamp)${RED}[ERROR]: ${@}${DEFAULT}" >&2
 }
 
 function echo_warning() {
-	echo -e "$(get_timestamp) ${YELLOW}[WARN]: ${1}${DEFAULT}"
+	echo -e "$(get_timestamp)${YELLOW}[WARN]: ${@}${DEFAULT}"
 }
 
 function echo_info() {
-	echo -e "$(get_timestamp) ${WHITE}[INFO]: ${1}${DEFAULT}"
+	echo -e "$(get_timestamp)${WHITE}[INFO]: ${@}${DEFAULT}"
 }
 
 function echo_debug() {
-	[ "$DEBUG" == true ] && echo -e "$(get_timestamp) ${DEFAULT}[DEBUG]: ${1}${DEFAULT}"
+	[ "$DEBUG" == true ] && echo -e "$(get_timestamp)${DEFAULT}[DEBUG]: ${@}${DEFAULT}"
 }
 
 function echo_success() {
-	echo -e "$(get_timestamp) ${GREEN}[INFO]: ${1}${DEFAULT}"
+	echo -e "$(get_timestamp)${GREEN}[INFO]: ${@}${DEFAULT}"
 }
-
 ```
