@@ -72,7 +72,7 @@ function echo_info() {
 }
 
 function echo_debug() {
-	[ "$DEBUG" == true ] && echo -e "$(get_timestamp)${DEFAULT}[DEBUG]: ${@}${DEFAULT}"
+	[ "$DEBUG" == true ] && echo -e "$(get_timestamp)${DEFAULT}[DEBUG]: ${@}${DEFAULT}" || true
 }
 
 function echo_success() {
