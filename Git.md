@@ -26,7 +26,12 @@
 ### pushing your head to a remote repo
 - `git push origin master #replace master for the branch you want to push`
 - if your repo is not cloned and you want to add it to a remote server use:\
- `git remote add origin <server>` now you can push it
+ `git remote add origin <server>` and push it via `git push -u origin master`
+> -u targets your local branch to remote master
+- to remove origin use:\
+ `git remote rm origin`
+- to show current set origin:\
+ `git remote -v`
 
 ### branching
 - create a new branch and switch to it with\
@@ -37,6 +42,8 @@
  `git checkout <branchname>`
 - to delete a branch use\
  `git branch -d <branchname>`
+- to rename a branch use\
+ `git branch -m <old_branch> <new_branch>`
 - to push the branch to your remote repo use\
  `git push origin <branchname>`
 
@@ -57,6 +64,14 @@
 - make changes to file locally (dont stage them), then run: `git diff [optional file] > 0001-hotfix.patch`
 - to undo the changes made after creating the patchfile, run: `git clean -xf[d]`
 > #-n Probelauf, -x remove ignored files, -f untracked files, -d include untracked dirs
+
+### copy parts of a repo with history and add it to a new repo
+```
+cd repository
+git log --pretty=email --patch-with-stat --reverse --full-index --binary -m --first-parent -- path/to/file_or_folder > patch
+cd ../another_repository
+git am --committer-date-is-author-date < ../repository/patch 
+```
 
 ### show older versions
 - `git show REVISION:/path/to/file`
