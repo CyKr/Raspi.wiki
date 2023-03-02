@@ -22,16 +22,22 @@
   `git log`
 7. remove local edits to a file. **!irreversible**\
  `git checkout -- <file>`
+8. squash commits\
+`git reset --soft HEAD~3 && git commit`
+9. reset branch to remote state\
+`git fetch origin && git reset --hard origin/master`
 
 ### pushing your head to a remote repo
 - `git push origin master #replace master for the branch you want to push`
 - if your repo is not cloned and you want to add it to a remote server use:\
- `git remote add origin <server>` and push it via `git push -u origin master`
+ `git remote add origin <repo>` and push it via `git push -u origin master`
 > -u targets your local branch to remote master
 - to remove origin use:\
  `git remote rm origin`
 - to show current set origin:\
  `git remote -v`
+- to change origin use:\
+ `git remote set-url origin <repo>`
 
 ### branching
 - create a new branch and switch to it with\
