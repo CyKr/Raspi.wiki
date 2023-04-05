@@ -79,6 +79,43 @@ function echo_success() {
 	echo -e "$(get_timestamp)${GREEN}[INFO]: ${@}${DEFAULT}"
 }
 ```
+### logpipe instead of echo | tee file.txt
+```
+#!/bin/bash
+scriptname=$(basename $0)
+echoerror() {
+	echo $1
+	echo $1 > stderr
+}
+# Define our logging file and pipe paths
+LOGFILE="./${ echo $(basename $0) | sed s/.sh/.log/g )"
+LOGPIPE="./$( echo $(basename $0) | sed s/.sh/.logpipe/g )"
+# Ensure no residual pipe exists
+rm "$LOGPIPE" 2>/dev/null
+
+# Create our logging pipe
+# On FreeBSD we have to use mkfifo instead of mknod
+if ! (mknod "$LOGPIPE" p >/dev/null 2>&1 || mkfifo "$LOGPIPE" >/dev/null 2>&1); then
+    echoerror "Failed to create the named pipe required to log"
+    exit 1
+fi
+
+# What ever is written to the logpipe gets written to the logfile
+tee < "$LOGPIPE" "$LOGFILE" &
+
+# Close STDOUT, reopen it directing it to the logpipe
+exec 1>&-
+exec 1>"$LOGPIPE"
+# Close STDERR, reopen it directing it to the logpipe
+exec 2>&-
+exec 2>"$LOGPIPE"
+
+
+
+ls ./
+read -p "Enter to exit"
+
+```
 ### getopt as an alternative to getopts
 ```
 #!/bin/bash
